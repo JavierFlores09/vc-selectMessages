@@ -1,0 +1,159 @@
+.vc-select-messages-toolbar {
+    position: fixed;
+    z-index: 1000;
+    inset: auto auto 16px 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-subtle, #4a4b53);
+    border-radius: 8px;
+    background: var(--background-floating, #242429);
+    color: var(--text-normal, white);
+    box-shadow: 0 4px 20px #0005;
+    font-size: 14px;
+}
+
+.vc-select-messages-toolbar button {
+    min-height: 32px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: var(--background-modifier-hover, #41434b);
+    color: inherit;
+}
+
+.vc-select-messages-export {
+    display: inline-flex;
+}
+
+.vc-select-messages-export .vc-select-messages-export-action {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+}
+
+.vc-select-messages-export .vc-select-messages-format {
+    anchor-name: --vc-select-messages-format;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 106px;
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    border-inline-start: 1px solid var(--border-subtle, #4a4b53);
+}
+
+.vc-select-messages-format::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-inline-end: 1.5px solid currentcolor;
+    border-block-end: 1.5px solid currentcolor;
+    transform: translateY(-2px) rotate(45deg);
+}
+
+.vc-select-messages-export:has(.vc-select-messages-format-options:popover-open)
+    .vc-select-messages-format::after {
+    transform: translateY(2px) rotate(225deg);
+}
+
+.vc-select-messages-format-options {
+    position: fixed;
+    position-anchor: --vc-select-messages-format;
+    inset: auto anchor(right) calc(anchor(top) + 6px) auto;
+    min-width: anchor-size(width);
+    margin: 0;
+    padding: 4px;
+    border: 1px solid var(--border-subtle, #4a4b53);
+    border-radius: 6px;
+    background: var(--background-floating, #242429);
+    color: var(--text-normal, white);
+    box-shadow: 0 4px 20px #0005;
+}
+
+.vc-select-messages-format-options:popover-open {
+    display: grid;
+    gap: 10px;
+    padding: 10px;
+}
+
+.vc-select-messages-choices {
+    display: grid;
+    gap: 4px;
+}
+
+.vc-select-messages-choices > span {
+    color: var(--text-secondary, var(--text-muted, #b5bac1));
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vc-select-messages-choices > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.vc-select-messages-choices button {
+    min-height: 30px;
+    padding: 4px 10px;
+    border: 1px solid var(--border-subtle, #4a4b53);
+    border-radius: 4px;
+    background: transparent;
+    color: inherit;
+}
+
+.vc-select-messages-choices button:hover,
+.vc-select-messages-choices button:focus-visible {
+    background: var(--background-modifier-hover, #41434b);
+}
+
+.vc-select-messages-choices button[aria-pressed="true"] {
+    border-color: var(--brand-500, #5865f2);
+    background: var(--brand-500, #5865f2);
+    color: white;
+}
+
+.vc-select-messages-format-settings {
+    display: grid;
+    gap: 8px;
+    padding: 8px 12px 12px;
+    border: 1px solid var(--border-subtle, #4a4b53);
+    border-radius: 6px;
+}
+
+.vc-select-messages-format-settings legend {
+    padding-inline: 4px;
+    font-weight: 600;
+}
+
+.vc-select-messages-toolbar button.vc-select-messages-primary {
+    background: var(--brand-500, #5865f2);
+    color: white;
+}
+
+.vc-select-messages-toolbar button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.vc-select-messages-template {
+    display: grid;
+    gap: 8px;
+    margin-block: 12px;
+}
+
+.vc-select-messages-template p {
+    color: var(--text-secondary, var(--text-muted));
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.vc-select-messages-folder-actions {
+    display: flex;
+    gap: 8px;
+}

@@ -1,0 +1,3 @@
+# Local links for building outside src/userplugins
+node_modules
+tsconfig.json
